@@ -27,11 +27,21 @@ const app = express();
 const port = Number(process.env.PORT) || 5562;
 
 //this line of two code used when you creating your api. it is body parser, it parses incoming requests with JSON payloads
-app.use(cors())
+
+
+// 1. Configure CORS BEFORE your routes
+const allowedOrigins = [
+  'http://localhost:5562',
+  process.env.FRONTEND_URL
+].filter((origin): origin is string => Boolean(origin));
+
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true
+}));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-
 
 app.use('/api/categories', categoryRoutes);
 app.use('/api/tags', tagRoutes);
