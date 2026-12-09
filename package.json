@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "build": "npx tsc",
-    "start": "node server.js",
+    "start": "node dist/server.js",
     "dev": "node --env-file=.env --import tsx --watch src/index.ts"
   },
   "keywords": [],
